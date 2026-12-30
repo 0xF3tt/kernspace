@@ -16,6 +16,19 @@ async function applyAnotherWord(page) {
   await expect(page.locator('#undo')).toBeEnabled();
 }
 
+for (const series of ['cutting-mat', 'specimen', 'galley-proof', 'catalog-card']) {
+  test(`every word of a ${series} sheet opens its options`, async ({ page }) => {   // a slot that throws fails through the page fixture
+    await page.goto(`/?series=${series}&vol=2`);
+    await sheetReady(page, { series });
+    await openEditor(page);
+    await expect(page.locator('#ep-list [role="option"]').first()).toBeVisible();
+    for (const tab of await page.locator('#rail [role="tab"]').all()) {
+      await tab.click();
+      await expect(tab).toHaveAttribute('aria-selected', 'true');
+    }
+  });
+}
+
 test('edits a word, undoes, redoes, and keeps the edit after reload', async ({ page }) => {
   await page.goto('/');
   await sheetReady(page, { series: 'cutting-mat' });

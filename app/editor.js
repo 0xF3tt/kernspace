@@ -1,7 +1,7 @@
 // The word editor: DOM rendering and event handlers. Stack transitions are app/history.js.
 // Importing this module does not open the editor or touch the document.
 import { FMT_NAME, TOPIC } from './catalog.js';
-import { family, get, hull, prepare } from './check.js';
+import { family, get, hull, len, prepare } from './check.js';
 import { $, fill, h, isNarrow, nameBtn, pad2, reduced, volName } from './dom.js';
 import { FACES } from './fonts.js';
 import { commitStack, redoStack, undoStack } from './history.js';
